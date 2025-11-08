@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gold Massage Therapy</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.waves.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            100: '#E6F0F5',
+                            200: '#BFDAE6',
+                            300: '#99C3D8',
+                            400: '#4D96BC',
+                            500: '#0069A0',
+                            600: '#005F90',
+                            700: '#004060',
+                            800: '#003048',
+                            900: '#002030',
+                        },
+                        secondary: {
+                            100: '#F5F0E6',
+                            200: '#E6DABF',
+                            300: '#D8C499',
+                            400: '#BC964D',
+                            500: '#A06900',
+                            600: '#905F00',
+                            700: '#604000',
+                            800: '#483000',
+                            900: '#302000',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <script>
+        // Deep Tissue icon flip removed: no JS toggling of the circular icon image.
+        // Other hover styles remain CSS-driven.
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        .hero-bg {
+            /* Brand logo as hero background with subtle dark overlay for text legibility */
+            background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)), url('/assets/logo.png');
+            background-size: 110% auto; /* desktop: larger-than-container for prominent logo */
+            background-position: 66% 40%; /* nudged further right and slightly down */
+            background-repeat: no-repeat;
+        }
+        @media (max-width: 640px) {
+            .hero-bg {
+                background-size: 120% auto; /* mobile: scale up so the logo still fills visually */
+                background-position: 66% 50%; /* mobile: nudge further right and center vertically */
+            }
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 20px -6px rgba(0, 0, 0, 0.12), 0 6px 10px -6px rgba(0, 0, 0, 0.06);
+        }
+        /* Gold cards get a slightly more pronounced lift and a subtle scale so they stand out */
+        .service-card.card-gold:hover { transform: translateY(-12px) scale(1.02); box-shadow: 0 20px 25px -5px rgba(0,0,0,0.14), 0 10px 10px -5px rgba(0,0,0,0.06); }
+    /* Compact service cards: balanced layout without forcing huge full-row heights */
+    .service-card { display: flex; flex-direction: column; justify-content: space-between; padding: 1.25rem; min-height: 14rem; box-sizing: border-box; transform: none; height: 100%; }
+    /* Moderate vertical spacing between rows — force equal-height rows so cards line up */
+    section#services .grid { row-gap: 1.25rem; grid-auto-rows: 1fr; align-items: stretch; }
+    section#services .grid > .service-card { height: 100%; }
+
+    /* Desktop: enforce a rectangular / squarish card appearance */
+    @media (min-width: 1024px) {
+    /* Desktop: allow rows to size automatically to their content */
+    section#services .grid { grid-auto-rows: auto; }
+        /* Force the wider rectangular shape for all service cards on large screens.
+           This rule uses higher specificity and !important so it applies even if other
+           stylesheet rules collide. */
+        section#services .grid > .service-card {
+            /* Allow cards to size naturally to their content while keeping a sensible minimum */
+            aspect-ratio: auto !important;
+            height: auto !important;
+            min-height: 14rem !important; /* ~224px default fallback for non-gold cards */
+            border-radius: 0.5rem !important; /* slightly tighter corners like the screenshot */
+            padding: 1.25rem !important; /* consistent internal spacing with the design */
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: space-between !important;
+            max-width: 100% !important;
+            box-sizing: border-box !important;
+        }
+        /* No forced equal-height behavior here — each card sizes to content */
+        /* Keep per-card outlines visible */
+        section#services .grid > .service-card.card-gold { box-shadow: 0 12px 18px rgba(0,0,0,0.12); }
+    }
+        .transition-slow {
+            transition: all 0.5s ease;
+        }
+        /* Small helper classes for the black+gold navbar */
+        .gold { color: #d4af37 !important; }
+        .gold-bg { background-color: #d4af37 !important; }
+        .black-bg { background-color: #000000 !important; }
+        .black-text { color: #000000 !important; }
+        /* Service card gold interior with black text and black border */
+        .card-gold { background-color: #d4af37 !important; color: #000000 !important; border: 2px solid #000000 !important; transition: background-color .35s cubic-bezier(.2,.8,.2,1), color .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s cubic-bezier(.2,.8,.2,1), transform .35s cubic-bezier(.2,.8,.2,1); will-change: transform, background-color, color, box-shadow; }
+        /* Footer: render all words in gold for the final section */
+        .footer-gold, .footer-gold * { color: #d4af37 !important; }
+        .footer-gold a { color: #d4af37 !important; }
+        .footer-gold a:hover { color: #ffffff !important; }
+    .card-gold .text-secondary-500, .card-gold .text-primary-700, .card-gold .text-primary-500, .card-gold .text-gray-600 { color: #000000 !important; }
+    /* Ensure all text elements inside the gold cards are black */
+    .card-gold h1, .card-gold h2, .card-gold h3, .card-gold h4, .card-gold h5, .card-gold h6,
+    .card-gold p, .card-gold a, .card-gold span, .card-gold li, .card-gold small, .card-gold strong,
+    .card-gold em, .card-gold label { color: #000000 !important; }
+    /* Per-card thin black outlines (one class per card so they can be customized independently) */
+    .outline-1, .outline-2, .outline-3, .outline-4, .outline-5, .outline-6 { box-shadow: 0 0 0 1px #000; transition: box-shadow .35s cubic-bezier(.2,.8,.2,1); }
+
+    /* Icon circle helper class */
+    .icon-circle { display: inline-flex; align-items: center; justify-content: center; border-radius: 9999px; width: 4rem; height: 4rem; color: #d4af37; transition: background-color .35s cubic-bezier(.2,.8,.2,1), color .35s cubic-bezier(.2,.8,.2,1), transform .35s cubic-bezier(.2,.8,.2,1); }
+
+    /* Ensure feather-generated SVG icons render as strokes (line icons) and follow .icon-circle color; smooth stroke transitions */
+    .icon-circle svg { stroke: currentColor; fill: none !important; width: 2rem; height: 2rem; stroke-width: 2px; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; transition: stroke .35s cubic-bezier(.2,.8,.2,1), fill .35s cubic-bezier(.2,.8,.2,1); }
+
+    /* Hover: flip gold <-> black for card background, icon circle background, icon color, and outline */
+    .service-card.card-gold:hover { background-color: #000000 !important; color: #d4af37 !important; transform: translateY(calc(-0.5cm - 8px)) scale(1.02); }
+    .service-card.card-gold:hover h3, .service-card.card-gold:hover p, .service-card.card-gold:hover .text-secondary-500, .service-card.card-gold:hover .text-primary-700, .service-card.card-gold:hover .text-primary-500, .service-card.card-gold:hover .text-gray-600 { color: #d4af37 !important; }
+    .service-card.card-gold .icon-circle { background-color: #000000; }
+    /* icon color follows the .icon-circle color via currentColor */
+    .service-card.card-gold .icon-circle i { color: #d4af37; }
+    .service-card.card-gold:hover .icon-circle { background-color: #d4af37 !important; color: #000000 !important; transform: scale(1.05); }
+    .service-card.card-gold:hover .icon-circle i { color: #000000 !important; }
+    .service-card.card-gold:hover { box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04), 0 0 0 1px #d4af37 !important; }
+    /* (Swedish card reverted to default outline behavior) */
+    /* Keep icons gold -- removed to allow original icon colors */
+    /* CTA flip for hero buttons: black <-> gold */
+    .cta-flip { background-color: #000000; color: #d4af37; border: 1px solid #d4af37; padding-left: 2rem; padding-right: 2rem; padding-top: 1rem; padding-bottom: 1rem; border-radius: 9999px; display: inline-block; transition: background-color .25s ease, color .25s ease, border-color .25s ease, transform .2s ease; }
+    .cta-flip:hover, .cta-flip:focus { background-color: #d4af37 !important; color: #000000 !important; border-color: #000000 !important; transform: translateY(-4px); }
+    /* Thin gold outline for form send button with flip behavior */
+    .form-cta-flip { background-color: #000000; color: #d4af37; border: 1px solid #d4af37; padding: .75rem 1rem; border-radius: .5rem; display: inline-block; transition: background-color .25s ease, color .25s ease, border-color .25s ease, transform .15s ease, box-shadow .25s ease; width: 100%; text-align: center; }
+    .form-cta-flip:hover, .form-cta-flip:focus { background-color: #d4af37 !important; color: #000000 !important; border-color: #000000 !important; transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.35), inset 0 1px 0 rgba(0,0,0,0.04); }
+    /* Navbar Book Now (thin black outline + flip on hover) */
+    .nav-cta { background-color: #d4af37; color: #000000; border: 1px solid #000000; padding: .5rem 1rem; border-radius: 9999px; display: inline-block; transition: background-color .25s cubic-bezier(.2,.8,.2,1), color .25s cubic-bezier(.2,.8,.2,1), border-color .25s cubic-bezier(.2,.8,.2,1), transform .15s ease; }
+    .nav-cta:hover, .nav-cta:focus { background-color: #000000 !important; color: #d4af37 !important; border-color: #d4af37 !important; transform: translateY(-2px); }
+    /* Mobile menu slide-down animation: position fixed below navbar so it appears visibly when opened */
+    .mobile-menu { position: fixed; left: 0; right: 0; top: 64px; z-index: 40; max-height: 0; overflow: hidden; opacity: 0; transition: max-height .35s cubic-bezier(.2,.8,.2,1), opacity .25s linear; }
+    .mobile-menu.open { max-height: 420px; opacity: 1; }
+    /* Gold textured gradient for CTA section */
+    .gold-gradient-texture { background-image: linear-gradient(90deg, #b8860b 0%, #d4af37 55%, #a67906 100%), repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 8px); background-blend-mode: overlay; }
+
+    /* small helper: shift an element upward by 0.5cm */
+    .shift-up-0-5cm { transform: translateY(-0.5cm); display: inline-block; }
+
+        /* Contact-form specific overrides when placed inside a .card-gold container
+             - Card remains gold, but form controls should be black with white text.
+             - Keep the card title (h3) in gold, but set the individual field labels
+                 (the headings for each box) to black for readability. */
+        .card-gold.contact-form h3 { color: #d4af37 !important; }
+        .card-gold.contact-form label { color: #000000 !important; }
+
+    .card-gold.contact-form input,
+    .card-gold.contact-form select,
+    .card-gold.contact-form textarea {
+        background-color: #000000 !important;
+        color: #ffffff !important;
+        border-color: #000000 !important;
+    }
+
+    .card-gold.contact-form input::placeholder,
+        .card-gold.contact-form textarea::placeholder {
+        color: rgba(255,255,255,0.75) !important;
+    }
+
+        /* Small reusable flip button: black with gold text, flips to gold bg with black text on hover */
+        .btn-flip { background-color: #000000; color: #d4af37; border: 1px solid #d4af37; padding: .5rem 1.25rem; border-radius: 9999px; display: inline-block; transition: background-color .2s ease, color .2s ease, transform .12s ease, border-color .2s ease; }
+        .btn-flip:hover, .btn-flip:focus { background-color: #d4af37 !important; color: #000000 !important; transform: translateY(-2px); border-color: #000000 !important; }
+        /* Inverse variant: starts gold with black text, flips to black with gold text on hover */
+        .btn-flip-inverse { background-color: #d4af37; color: #000000; border: 1px solid #000000; padding: .5rem 1.25rem; border-radius: 9999px; display: inline-block; transition: background-color .2s ease, color .2s ease, transform .12s ease, border-color .2s ease; }
+        .btn-flip-inverse:hover, .btn-flip-inverse:focus { background-color: #000000 !important; color: #d4af37 !important; transform: translateY(-2px); border-color: #d4af37 !important; }
+        .profile-logo { filter: brightness(0) saturate(100%) invert(0) sepia(0) contrast(1); }
+
+    /* Small branding alignment tweaks: reduce gap between logo and name, and nudge left at medium sizes */
+    @media (min-width: 640px) and (max-width: 1024px) {
+        .nav-brand { transform: translateX(-0.5rem); }
+    }
+    </style>
+    <style>
+        /* Navbar tab hover/focus highlighting */
+        .nav-links a {
+            display: inline-flex;
+            align-items: center;
+            padding: .45rem .7rem;
+            border-radius: .5rem;
+            transition: background-color .18s ease, color .18s ease, transform .12s ease, box-shadow .18s ease;
+            will-change: background-color, transform, color, box-shadow;
+        }
+
+        /* visual highlight on hover / focus / programmatic .nav-hover */
+        .nav-links a:hover,
+        .nav-links a:focus-visible,
+        .nav-links a.nav-hover {
+            background-color: #d4af37; /* gold */
+            color: #000000 !important;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+            outline: none;
+        }
+
+        /* active / pressed state */
+        .nav-links a:active {
+            transform: translateY(0);
+            box-shadow: none;
+        }
+
+    /* Review form stars default color (gold to match testimonials) */
+    .star-btn { color: #d4af37; transition: color .18s ease, transform .12s ease; }
+    .star-btn:hover, .star-btn.focus, .star-btn.active { transform: translateY(-2px) scale(1.06); }
+    .star-btn svg { stroke: currentColor; fill: none; pointer-events: none; transition: fill .18s ease, stroke .18s ease, transform .12s ease; transform-origin: center; }
+    .star-btn:hover svg, .star-btn.focus svg, .star-btn.active svg { fill: currentColor; transform: scale(1.02); }
+    .star-btn:focus-visible { outline: 3px solid rgba(0,0,0,0.12); outline-offset: 3px; }
+    .review-input { caret-color: #d4af37; padding-left: 1rem; color: #ffffff; }
+    .review-input:focus { outline: none; box-shadow: none; border: 1px solid #d4af37; background: #000; color: #ffffff; }
+
+        /* make sure the Book Now CTA doesn't inherit the same styles unexpectedly */
+        .book-gap .nav-cta { transition: transform .12s ease, box-shadow .12s ease; }
+        .book-gap .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.25); }
+    </style>
+    <style>
+        /* Ensure ~0.5cm gap between the last nav link and the Book Now button on wide (desktop) screens */
+        @media (min-width: 1200px) {
+            /* 0.5cm ≈ 18.9px -> use 19px for practical layout */
+            /* move nav-links to the right side before the Book Now CTA */
+            .nav-links { margin-left: auto !important; margin-right: 19px !important; }
+            .book-gap { margin-left: 0 !important; }
+        }
+    </style>
+    <style>
+        /* Mobile menu link highlighting: mirror the desktop nav hover/focus styles for the slide-down menu */
+        #mobile-menu a, #mobile-menu button {
+            display: block;
+            padding: .6rem .75rem;
+            border-radius: .5rem;
+            transition: background-color .18s ease, color .18s ease, box-shadow .18s ease;
+        }
+
+        #mobile-menu a.nav-hover, #mobile-menu a:focus,
+        #mobile-menu button.nav-hover, #mobile-menu button:focus {
+            background-color: #d4af37;
+            color: #000000 !important;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+            outline: none;
+        }
+    </style>
+    <style>
+        /* At Tailwind md (≥768px) ensure nav-links sit to the right so Book Now remains on the far right for mid-size windows */
+        @media (min-width: 768px) {
+            .nav-links { margin-left: auto !important; }
+            .book-gap { margin-left: 0 !important; }
+        }
+    </style>
+    <style>
+        /* Mid-size branding tweaks (640px - 1024px): allow the full brand to remain visible by wrapping to two lines
+           and keep the nav links pushed to the right so they don't overlap the brand. */
+        @media (min-width: 640px) and (max-width: 1024px) {
+            .nav-brand { min-width: 0; flex-shrink: 0; display: flex; align-items: center; gap: .5rem; }
+            /* slightly smaller logo so the title has more room but still visible */
+            .nav-brand img { width: 36px !important; height: 36px !important; flex: 0 0 auto; }
+            /* allow the title to wrap to a second line instead of truncating */
+            .brand-title { font-size: 0.95rem !important; line-height: 1.05 !important; max-width: 14rem; overflow: visible; white-space: normal; display: inline-block; }
+            /* push nav links to the right so they don't collide with the brand */
+            .nav-links { margin-left: auto !important; }
+        }
+    </style>
+
+    <style>
+        /* Nudge the Services section upward to reduce the large hero gap */
+        section#services { margin-top: -6rem !important; }
+        @media (max-width: 768px) { section#services { margin-top: -2rem !important; } }
+    </style>
+
+    <style>
+        /* Reduce bottom margin of the first services heading ("Massage Types") only */
+        section#services h3:first-of-type { margin-bottom: 0.5rem !important; }
+    </style>
+
+    <!-- Tighten services spacing removed per user request -->
+
+    <!-- hero min-height override removed per user request -->
+</head>
+<body id="top" class="font-sans antialiased text-gray-100 bg-black">
+    <!-- TEMP BANNER: shows which source file is being rendered; remove after verification -->
+    <!-- temp banner removed -->
+    <!-- Navbar -->
+    <nav class="black-bg shadow-md fixed top-0 left-0 w-full z-50">
+    <div class="container mx-auto px-6 py-3">
+            <div class="flex items-center w-full gap-2">
+                <!-- Brand (left) -->
+                <div class="flex items-center space-x-2 gold nav-brand">
+                    <a href="#top" class="flex items-center" aria-label="Go to top">
+                        <img src="/assets/logo.png" alt="Gold Massage Therapy logo" class="h-12 w-12 object-contain" onerror="this.style.display='none';var s=this.nextElementSibling; if(s) s.style.display='inline-block';" />
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="h-8 w-8 object-contain" style="display:none;" aria-hidden="true">
+                            <circle cx="32" cy="32" r="30" fill="#d4af37" stroke="#000" stroke-width="2" />
+                            <text x="32" y="38" font-family="Arial,Helvetica,sans-serif" font-size="24" fill="#000" text-anchor="middle">G</text>
+                        </svg>
+                        <!-- FILLED VARIANT: wider base (uncomment to use) -->
+                        <!--
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="w-8 h-8 text-gold" aria-hidden="true" role="img">
+                            <title>Cupping cup — wider base</title>
+                            <path d="M6 36 C6 28 14 20 32 18 C50 20 58 28 58 36 C58 46 50 52 32 52 C14 52 6 46 6 36 Z" fill="currentColor" stroke="none" />
+                            <ellipse cx="32" cy="22" rx="16" ry="5" fill="#ffffff" fill-opacity="0.12" />
+                        </svg>
+                        -->
+
+                        <!-- FILLED VARIANT: taller dome (uncomment to use) -->
+                        <!--
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="w-8 h-8 text-gold" aria-hidden="true" role="img">
+                            <title>Cupping cup — taller dome</title>
+                            <path d="M8 34 C8 24 16 16 32 14 C48 16 56 24 56 34 C56 42 48 50 32 50 C16 50 8 42 8 34 Z" fill="currentColor" stroke="none" />
+                            <ellipse cx="32" cy="20" rx="13" ry="4" fill="#ffffff" fill-opacity="0.12" />
+                        </svg>
+                        -->
+                        <span class="text-xl font-bold gold brand-title">Gold Massage Therapy</span>
+                    </a>
+                </div>
+
+                <!-- Spacer pushes the links and CTA to the right -->
+                <div class="flex-1"></div>
+
+                <!-- Nav links (right) -->
+                <div class="hidden md:flex items-center space-x-8 nav-links">
+                    <a href="#" class="gold font-medium transition-slow">Home</a>
+                    <a href="#services" class="gold transition-slow">Services</a>
+                    <a href="#about" class="gold transition-slow">About</a>
+                    <a href="#testimonials" class="gold transition-slow">Testimonials</a>
+                    <a href="#contact" class="gold transition-slow">Contact</a>
+                </div>
+
+                <!-- Mobile menu button (visible on small screens) -->
+                <button id="mobile-menu-button" class="md:hidden focus:outline-none ml-3" aria-controls="mobile-menu" aria-expanded="false" aria-label="Toggle navigation">
+                    <i data-feather="menu" class="h-6 w-6 gold"></i>
+                </button>
+
+                <!-- Book Now CTA (right-most) -->
+                <div class="hidden md:flex book-gap ml-4">
+                    <a href="https://app.squareup.com/appointments/book/ax1lhfje8cde80/LCBX30AGJSKNR/start" data-booking="Nav - Book Now" target="_blank" rel="noopener noreferrer" class="nav-cta whitespace-nowrap">Book Now</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile menu (hidden by default) -->
+    <div id="mobile-menu" class="mobile-menu md:hidden bg-black text-gray-100 z-20" style="display:none;">
+            <div class="px-6 py-4 space-y-3">
+            <a href="#" class="block gold font-medium">Home</a>
+            <a href="#services" class="block gold">Services</a>
+            <a href="#about" class="block gold">About</a>
+            <a href="#testimonials" class="block gold">Testimonials</a>
+            <a href="#contact" class="block gold">Contact</a>
+            <a href="https://app.squareup.com/appointments/book/ax1lhfje8cde80/LCBX30AGJSKNR/start" data-booking="Nav - Book Now" target="_blank" rel="noopener noreferrer" class="block nav-cta text-center">Book Now</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-bg min-h-screen flex items-center justify-center text-secondary-500 pt-16">
+        <div class="container mx-auto px-6 text-center">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6 gold">Gold Massage Therapy</h1>
+            <p class="text-xl md:text-2xl mb-10 max-w-2xl mx-auto gold italic">Redefining the Gold Standard of Massage Therapy.</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#services" class="cta-flip">Our Services</a>
+                <a href="https://app.squareup.com/appointments/book/ax1lhfje8cde80/LCBX30AGJSKNR/start" target="_blank" rel="noopener noreferrer" class="cta-flip">Book Appointment</a>
+                <a href="#contact" class="cta-flip" style="border:1px solid #d4af37; color:#d4af37;">Contact Us</a>
+            </div>
+        </div>
+    </section>
+
+    
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 black-bg">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold gold mb-4">Our Gold Standard Services</h2>
+                <div class="max-w-2xl mx-auto text-gray-200">
+                    <p>Each massage is customized to address your specific needs and preferences for an optimal massage.</p>
+                    <p class="mt-4">Before your first massage with us, you will be sent an intake form that will need to be read and signed by the time of your appointment. You can either fill out the fillable form or printed out form, both of which will be sent to you via email or text after booking. If you have any issues with setting an appointment, please utilize the contact form at the bottom of this site. We prefer you to get it done before your session, rather than at the time of your session, so we can spend more time in the massage room working on your needs and give you a massage to meet our Gold Standard.</p>
+                    <div class="mt-6 flex justify-center">
+                        <!-- Intake Form link removed per request. Use the Online Intake Form (Jotform) or provide a link here. -->
+                    </div>
+                </div>
+            </div>
+            <h3 class="text-2xl font-bold gold mb-6" style="margin-bottom:1.25rem !important;">Massage Types</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" style="gap:1rem !important; row-gap:1rem !important;">
+                <!-- Deterministic shape and card markup (replaced to match preview) -->
+                <style>
+                    /* Shape-only: prototo-friendly compact cards — do not force tall min-heights or absolute icons */
+                        .service-card.card-gold.card-gold-large {
+                            padding: 20px 20px !important; /* compact padding matching prototo */
+                            aspect-ratio: auto !important;
+                            height: auto !important;
+                            min-height: unset !important; /* allow card to size to content */
+                            border-radius: 12px !important;
+                            box-shadow: 0 10px 18px rgba(0,0,0,0.12) !important;
+                            position: relative !important;
+                            overflow: visible !important;
+                            display: flex !important;
+                            flex-direction: column !important;
+                            justify-content: flex-start !important;
+                        }
+
+                        /* Icon bubble: rendered inline above the title (not absolute), centered in its flow */
+                        .service-card.card-gold.card-gold-large .icon-circle {
+                            position: static !important;
+                            left: auto !important;
+                            top: auto !important;
+                            width: 64px !important;
+                            height: 64px !important;
+                            margin: 0 0 0.75rem 0 !important;
+                            display: inline-flex !important;
+                            align-items: center !important;
+                            justify-content: center !important;
+                            background: #000 !important;
+                            border-radius: 9999px !important;
+                        }
+
+                        /* Card content wrapper: no left padding required when icon is inline; keep modest right padding */
+                        .service-card.card-gold.card-gold-large .card-content {
+                            padding-left: 0 !important;
+                            padding-right: 16px !important;
+                            max-width: none !important;
+                            display: block !important;
+                        }
+
+                        /* Typography adjustments for compact layout */
+                        .service-card.card-gold.card-gold-large h3 {
+                            margin: 0 0 0.5rem 0 !important;
+                            font-size: 1.125rem !important; /* slightly smaller to avoid forced wrapping */
+                            line-height: 1.2 !important;
+                        }
+                        .service-card.card-gold.card-gold-large .card-content p {
+                            margin: 0 0 1rem 0 !important;
+                            font-size: 0.95rem !important;
+                            line-height: 1.6 !important;
+                            color: #111 !important;
+                        }
+                </style>
+                <style>
+                    /* Icon color parity for Add-ons: black bubble with gold icon like top cards */
+                    .addons-grid > .service-card .bg-primary-100,
+                    .addons-grid > .service-card .icon-circle,
+                    .addons-grid > .service-card .bg-primary-100 svg,
+                    .addons-grid > .service-card .icon-circle svg,
+                    .addons-grid > .service-card i {
+                        background-color: #000 !important; /* black bubble */
+                        color: #d4af37 !important; /* icon color/gold */
+                    }
+                    /* Ensure inline svgs stroke follows currentColor and fills are controlled */
+                    .addons-grid > .service-card svg { stroke: currentColor !important; fill: none !important; }
+                    /* Force the icon bubble to be a perfect circle and clip any protruding SVG parts */
+                    .addons-grid > .service-card .bg-primary-100,
+                    .addons-grid > .service-card .icon-circle {
+                        width: 64px !important;
+                        height: 64px !important;
+                        border-radius: 9999px !important;
+                        overflow: hidden !important; /* clip corners */
+                        display: inline-flex !important;
+                        align-items: center !important;
+                        justify-content: center !important;
+                        box-sizing: border-box !important;
+                    }
+                    .addons-grid > .service-card .bg-primary-100 svg,
+                    .addons-grid > .service-card .icon-circle svg {
+                        width: 44px !important;
+                        height: 44px !important;
+                        display: block !important;
+                    }
+                </style>
+                <style>
+                    /* Ensure add-ons grid uses the same column sizing as the primary services grid
+                       This prevents the add-on cards from collapsing into narrow columns. */
+                    .addons-grid { width: 100% !important; max-width: none !important; }
+                    /* Mirror Tailwind's responsive grid so column widths match the main services grid */
+                    .addons-grid { grid-template-columns: repeat(1, minmax(0,1fr)) !important; }
+                    @media (min-width: 768px) {
+                        .addons-grid { grid-template-columns: repeat(2, minmax(0,1fr)) !important; }
+                    }
+                    @media (min-width: 1024px) {
+                        /* lg breakpoint: force three equal columns like the services grid */
+                        .addons-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+                    }
+
+                    /* Prevent add-on cards from translating/scaling on hover so flips only change colors/icons/outlines */
+                    .addons-grid > .service-card:hover { transform: none !important; }
+
+                    /* Ensure each add-on card fills its grid cell and doesn't auto-size smaller than available */
+                    .addons-grid > .service-card { min-width: 0 !important; width: 100% !important; box-sizing: border-box !important; }
+                </style>
+                <style>
+                    /* Hover gold text for top three service cards (title, body, price, links) */
+                    .hover-gold-text:hover .card-content,
+                    .hover-gold-text:hover .card-content * {
+                        color: #d4af37 !important;
+                    }
+                    /* Also ensure flip-addons hover (used for the top three flipping behavior) sets text to gold */
+                    .service-card.flip-addons:hover .card-content,
+                    .service-card.flip-addons:hover .card-content * {
+                        color: #d4af37 !important;
+                    }
+                </style>
+                <!-- Service 1 (Deep Tissue) -->
+                <style>
+/* Deep Tissue specific styles (kept local to this fragment) */
+#deep-tissue-card:hover .card-content h3,
+#deep-tissue-card:hover .card-content p,
+#deep-tissue-card:hover .card-content span,
+#deep-tissue-card:hover .card-content a {
+    color: #d4af37 !important;
+}
+#deep-tissue-card .icon-circle { background-color: #000000 !important; color: #d4af37 !important; transition: background-color .18s ease, color .18s ease, transform .12s ease; }
+#deep-tissue-card .icon-circle svg { stroke: currentColor !important; fill: none !important; transition: stroke .18s ease, fill .18s ease; }
+#deep-tissue-card .icon-circle svg * { stroke: currentColor !important; fill: none !important; }
+#deep-tissue-card:hover .icon-circle { background-color: #d4af37 !important; color: #000000 !important; transform: scale(1.05); }
+#deep-tissue-card:hover .icon-circle svg { stroke: currentColor !important; fill: none !important; }
+#deep-tissue-card:hover { box-shadow: 0 20px 25px -5px rgba(0,0,0,0.10), 0 10px 10px -5px rgba(0,0,0,0.04), 0 0 0 1px #d4af37 !important; transform: none !important; }
+/* Flip image removed: keep the default logo visible in the icon bubble. */
+#deep-tissue-card .icon-normal { display: inline-block !important; visibility: visible !important; opacity: 1 !important; }
+/* Ensure no background fallback is used for the flip state */
+#deep-tissue-card.card-gold:hover .icon-circle { background-image: none !important; }
+</style>
+
+<style>
+/* Explicitly disable the flip image and keep the normal icon visible */
+#deep-tissue-card .icon-flip { display: none !important; visibility: hidden !important; opacity: 0 !important; width: 0 !important; height: 0 !important; }
+#deep-tissue-card .icon-normal { display: inline-block !important; visibility: visible !important; opacity: 1 !important; }
+#deep-tissue-card.card-gold:hover .icon-circle { background-image: none !important; }
+</style>
+
+<style>
+/* Keep the circular icon visually identical whether the card is flipped/hovered or not */
+#deep-tissue-card:hover .icon-circle { background-color: #000000 !important; color: #d4af37 !important; transform: none !important; }
+#deep-tissue-card:hover .icon-circle img { filter: none !important; opacity: 1 !important; transform: none !important; }
+#deep-tissue-card .icon-circle { background-color: #000000 !important; color: #d4af37 !important; }
+</style>
+
+                <div id="deep-tissue-card" class="service-card card-gold card-gold-large outline-2 rounded-xl shadow-lg p-8 transition-slow flip-addons">
+    <div class="icon-circle" aria-hidden="true">
+    <img src="/assets/logo.png" alt="" class="icon-normal w-14 h-14 object-contain" aria-hidden="true" />
+    <!-- cache-busted flip src to force browser refresh -->
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAABkCAYAAADq3/3sAAAACXBIWXMAAAsTAAALEwEAmpwYAAAE1UlEQVR4nO3dQW7jMAwG4f3/X6y6lqgYq0p0c3qXQXk9ql2d0nE0AAAAAAAAAAAAAAAAAAAAAAAAAADwNhp5y7+1g9Y/S1e3P1j9bV7c/WP1tXt3/WP1tXt3/WP1tXt3/WP1tXt3/WP1tXt3/WP1tXt3/WP1tXt3/WD9f7fD2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r2v6r0f6b8UbZb3fCkqgAAAABJRU5ErkJgg==" alt="" class="icon-flip w-14 h-14 object-contain" aria-hidden="true" />
+    </div>
+    <div class="card-content">
+      <h3 class="text-xl font-bold text-primary-700 mb-3">Deep Tissue Massage</h3>
+      <p class="text-gray-600 mb-4">Treatment that targets deeper layers of muscle and connective tissue with the use of Swedish massage techniques to relieve chronic tension and areas of tightness. Ideal for clients seeking therapeutic pressure and relief of muscle tightness.</p>
+      <div class="flex justify-between items-center">
+          <div class="flex flex-col items-start">
+              <span class="text-primary-500 font-bold">$110/60 min</span>
+              <span class="text-primary-500 font-bold mt-1">$125/90 min</span>
+          </div>
+          <a href="https://app.squareup.com/appointments/book/ax1lhfje8cde80/LCBX30AGJSKNR/start" target="_blank" rel="noopener noreferrer" class="text-secondary-500 hover:text-secondary-700 font-medium">Book Now →</a>
+      </div>
+    </div>
+                </div>
+
+                <!-- Service 2 (Prenatal) -->
+                <style>
+/* Prenatal: flip behavior copied from Deep Tissue flipping function */
+.service-card.card-gold.card-gold-large.prenatal-flip:hover .card-content h3,
+.service-card.card-gold.card-gold-large.prenatal-flip:hover .card-content p,
+.service-card.card-gold.card-gold-large.prenatal-flip:hover .card-content span,
+.service-card.card-gold.card-gold-large.prenatal-flip:hover .card-content a {
+    color: #d4af37 !important;
+}
+.service-card.card-gold.card-gold-large.prenatal-flip .icon-circle { background-color: #000000 !important; color: #d4af37 !important; transition: background-color .18s ease, color .18s ease, transform .12s ease; }
+.service-card.card-gold.card-gold-large.prenatal-flip .icon-circle svg { stroke: currentColor !important; fill: none !important; transition: stroke .18s ease, fill .18s ease; }
+.service-card.card-gold.card-gold-large.prenatal-flip .icon-circle svg * { stroke: currentColor !important; fill: none !important; }
+.service-card.card-gold.card-gold-large.prenatal-flip:hover .icon-circle { background-color: #d4af37 !important; color: #000000 !important; transform: scale(1.05); }
+.service-card.card-gold.card-gold-large.prenatal-flip:hover .icon-circle svg { stroke: currentColor !important; fill: none !important; }
+.service-card.card-gold.card-gold-large.prenatal-flip:hover { box-shadow: 0 20px 25px -5px rgba(0,0,0,0.10), 0 10px 10px -5px rgba(0,0,0,0.04), 0 0 0 1px #d4af37 !important; transform: none !important; }
+</style>
+
+                <style>
+                /* Keep the Prenatal circular icon identical during hover/flip */
+                .service-card.prenatal-flip:hover .icon-circle { background-color: #000000 !important; color: #d4af37 !important; transform: none !important; }
+                .service-card.prenatal-flip .icon-circle img { filter: none !important; opacity: 1 !important; transform: none !important; }
+                </style>
+
+                <div class="service-card card-gold card-gold-large outline-1 rounded-xl shadow-lg p-8 transition-slow hover-gold-text prenatal-flip">
+    <div class="icon-circle" aria-hidden="true" style="background-color:#000000 !important; color:#d4af37 !important;">
+        <img src="/assets/logo.png" alt="" class="icon-normal w-14 h-14 object-contain" aria-hidden="true" style="opacity:1 !important; filter:none !important;" />
+    </div>
+    <div class="card-content">
+      <h3 class="text-xl font-bold text-primary-700 mb-3">Prenatal Massage</h3>
+      <p class="text-gray-600 mb-4">A safe, nurturing massage tailored to the needs of expectant mothers. Gentle techniques help ease muscle discomfort, reduce stress, and promote relaxation during pregnancy.</p>
+      <div class="flex justify-between items-center">
+          <div class="flex flex-col items-start">
+              <span class="text-primary-500 font-bold">$110/60 min</span>
+              <span class="text-primary-500 font-bold mt-1">$125/90 min</span>
+          </div>
+          <a href="https://app.squareup.com/appointments/book/ax1lhfje8cde80/LCBX30AGJSKNR/start" target="_blank" rel="noopener noreferrer" class="text-secondary-500 hover:text-secondary-700 font-medium">Book Now →</a>
+      </div>
+    </div>
+                </div>
+
+                <!-- Service 3 (Hot Stone) -->
+                <style>
+/* Hot Stone: flip behavior copied from Deep Tissue flipping function */
+.service-card.card-gold.card-gold-large.hotstone-flip:hover .card-content h3,
+.service-card.card-gold.card-gold-large.hotstone-flip:hover .card-content p,
+.service-card.card-gold.card-gold-large.hotstone-flip:hover .card-content span,
+.service-card.card-gold.card-gold-large.hotstone-flip:hover .card-content a {
+    color: #d4af37 !important;
+}
+.service-card.card-gold.card-gold-large.hotstone-flip .icon-circle { background-color: #000000 !important; color: #d4af37 !important; transition: background-color .18s ease, color .18s ease, transform .12s ease; }
+.service-card.card-gold.card-gold-large.hotstone-flip .icon-circle svg { stroke: currentColor !important; fill: none !important; transition: stroke .18s ease, fill .18s ease; }
+.service-card.card-gold.card-gold-large.hotstone-flip .icon-circle svg * { stroke: currentColor !important; fill: none !important; }
+.service-card.card-gold.card-gold-large.hotstone-flip:hover .icon-circle { background-color: #d4af37 !important; color: #000000 !important; transform: scale(1.05); }
+.service-card.card-gold.card-gold-large.hotstone-flip:hover .icon-circle svg { stroke: currentColor !important; fill: none !important; }
+.service-card.card-gold.card-gold-large.hotstone-flip:hover { box-shadow: 0 20px 25px -5px rgba(0,0,0,0.10), 0 10px 10px -5px rgba(0,0,0,0.04), 0 0 0 1px #d4af37 !important; transform: none !important; }
+</style>
+
+                <div class="service-card card-gold card-gold-large outline-3 rounded-xl shadow-lg p-8 transition-slow hover-gold-text hotstone-flip">
+    <div class="icon-circle" aria-hidden="true" style="background-color:#000000 !important; color:#d4af37 !important;">
+        <img src="/assets/logo.png" alt="" class="icon-normal w-14 h-14 object-contain" aria-hidden="true" style="opacity:1 !important; filter:none !important;" />
+    </div>
+    <div class="card-content">
+      <h3 class="text-xl font-bold text-secondary-500 mb-3">Hot Stone Massage</h3>
+      <p class="text-secondary-200 mb-4">Smooth, heated stones are used to massage the body and melt away tension plus enhance circulation. The warmth goes deep into muscles, creating a deeply soothing and restorative experience.</p>
+      <div class="flex justify-between items-center">
+          <div class="flex flex-col items-start">
+              <span class="text-secondary-500 font-bold">$130/60 min</span>
+              <span class="text-secondary-500 font-bold mt-1">$145/90 min</span>
+          </div>
+          <a href="https://app.squareup.com/appointments/book/ax1lhfje8cde80/LCBX30AGJSKNR/start" target="_blank" rel="noopener noreferrer" class="text-secondary-500 hover:text-secondary-700 font-medium">Book Now →</a>
+      </div>
+    </div>
+                </div>
+                <!-- Hot Stone Therapy was moved back to Add-ons -->
+
+            </div> <!-- close services grid -->
+
+            <!-- Add-ons: other services grouped separately -->
+            <!-- Ensure this wrapper spans full container width so the inner grid gets the same column sizing as the main services grid -->
+            <div class="mt-12 col-span-1 md:col-span-2 lg:col-span-3">
+                <h3 class="text-2xl font-bold gold mb-6 shift-up-0-5cm">Add-ons</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 addons-grid">
+                    <!-- Aromatherapy -->
+                    <!--
+                    <div class="service-card card-gold outline-3 rounded-xl shadow-lg p-8 transition-slow">
+                        <div class="icon-circle bg-black w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                            <i data-feather="feather" class="text-gold w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-primary-700 mb-3">Aromatherapy</h3>
+                        <p class="text-gray-600 mb-4">Essential oils are added to enhance massage benefits, promote relaxation, and relieve stress.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary-500 font-bold">$100/60min</span>
+                            <a href="https://app.squareup.com/appointments/book/ax1lhfje8cde80/LCBX30AGJSKNR/start" target="_blank" rel="noopener noreferrer" class="text-secondary-500 hover:text-secondary-700 font-medium">Book Now </a>
+                        </div>
+                    </div>
+                    -->
+
+                    <!-- Restored: Hot Pack Thermotherapy (from backups/saved-cards) -->
+                    <div class="service-card card-gold rounded-xl shadow-lg p-8 transition-slow outline-4">
+    <div class="bg-primary-100 w-16 h-16 rounded-full flex items-center justify-center mb-6" style="background-color:#000000 !important; color:#d4af37 !important;">
+    <img src="/assets/logo.png" alt="" class="icon-normal w-14 h-14 object-contain" aria-hidden="true" style="opacity:1 !important; filter:none !important;" />
+    </div>
+    <h3 class="text-xl font-bold text-primary-700 mb-3">Hot Pack Thermotherapy</h3>
+    <p class="text-gray-600 mb-4">Moist heat packs are applied to specific areas of the body to loosen stiff muscles, improve flexibility, and enhance relaxation during massage. Has a similar effect to that of hot stones for reaching the deeper muscles. Great pair with deep tissue work.</p>
+    <div class="flex justify-between items-center">
+        <span class="text-primary-500 font-bold">$5</span>
+        <a href="https://app.squareup.com/appointments/book/ax1lhfje8cde80/LCBX30AGJSKNR/start" data-booking="Add-on - Hot Pack" target="_blank" rel="noopener noreferrer" class="text-secondary-500 hover:text-secondary-700 font-medium">Book Now →</a>
+    </div>
+</div>
+
+                    <!-- Restored: Cupping (from backups/saved-cards) -->
+                    <div class="service-card card-gold rounded-xl shadow-lg p-8 transition-slow outline-5">
+    <div class="bg-primary-100 w-16 h-16 rounded-full flex items-center justify-center mb-6" style="background-color:#000000 !important; color:#d4af37 !important;">
+    <img src="/assets/logo.png" alt="" class="icon-normal w-14 h-14 object-contain" aria-hidden="true" style="opacity:1 !important; filter:none !important;" />
+    </div>
+    <h3 class="text-xl font-bold text-primary-700 mb-3">Cupping</h3>
+    <p class="text-gray-600 mb-4">A traditional method that uses suction cups to gently lift superficial fascia and underlying tissues. This process promotes blood flow, reduces muscle tightness, and supports the body’s natural healing response.</p>
+    <div class="flex justify-between items-center">
+        <span class="text-primary-500 font-bold">$5</span>
+        <a href="https://app.squareup.com/appointments/book/ax1lhfje8cde80/LCBX30AGJSKNR/start" data-booking="Add-on - Cupping" target="_blank" rel="noopener noreferrer" class="text-secondary-500 hover:text-secondary-700 font-medium">Book Now →</a>
+    </div>
+</div>
+
+                    <!-- Restored: Muscle Scraping (from backups/saved-cards) -->
+                    <div class="service-card card-gold rounded-xl shadow-lg p-8 transition-slow outline-6">
+    <div class="bg-primary-100 w-16 h-16 rounded-full flex items-center justify-center mb-6" style="background-color:#000000 !important; color:#d4af37 !important;">
+    <img src="/assets/logo.png" alt="" class="icon-normal w-14 h-14 object-contain" aria-hidden="true" style="opacity:1 !important; filter:none !important;" />
+    </div>
+    <h3 class="text-xl font-bold text-primary-700 mb-3">Muscle Scraping</h3>
+    <p class="text-gray-600 mb-4">Specialized massage therapy designed to improve mobility and reduce soft tissue adhesions.</p>
+    <div class="flex justify-between items-center">
+        <span class="text-primary-500 font-bold">$5</span>
+        <a href="https://app.squareup.com/appointments/book/ax1lhfje8cde80/LCBX30AGJSKNR/start" data-booking="Add-on - Muscle Scraping" target="_blank" rel="noopener noreferrer" class="text-secondary-500 hover:text-secondary-700 font-medium">Book Now →</a>
+    </div>
+</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-black">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center">
+                <div class="lg:w-1/2 mb-10 lg:mb-0 lg:pr-10">
+                    <!-- Image removed per request -->
+                </div>
+                <div class="lg:w-1/2">
+                    <h2 class="text-3xl font-bold gold mb-6">About Our Practice</h2>
+                    <p class="text-gray-200 mb-6">At Gold Massage Therapy, we are redefining the Gold Standard of performance recovery. We have the goal of helping you reach your goals with a focus on better recovery and performance.</p>
+                    <p class="text-gray-200 mb-6">Our therapist is a graduate from UW-La Crosse with a Bachelor of Science in Exercise and Sport Science, a licensed massage therapist and a certified personal trainer. Using the knowledge from both education and experience, we integrate what we know of the human body and apply it towards giving you the Gold Standard of massage.</p>
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <i data-feather="check-circle" class="gold mr-3 mt-1"></i>
+                            <span class="text-gray-200">Licensed and certified massage therapist</span>
+                        </div>
+                        <div class="flex items-start">
+                            <i data-feather="check-circle" class="gold mr-3 mt-1"></i>
+                            <span class="text-gray-200">Hypoallergenic lotions and oils</span>
+                        </div>
+                        <div class="flex items-start">
+                            <i data-feather="check-circle" class="gold mr-3 mt-1"></i>
+                            <span class="text-gray-200">Customized treatment plans</span>
+                        </div>
+                        <div class="flex items-start">
+                            <i data-feather="check-circle" class="gold mr-3 mt-1"></i>
+                            <span class="text-gray-200">Use of pure essential oils with aromatherapy to elevate massage experience</span>
+                        </div>
+                    </div>
+                    <div class="mt-6 flex justify-end space-x-3" id="social-buttons">
+        </div>
+    </section>
+    <!-- See Other Reviews CTA removed from above testimonials and will be inserted after the testimonial cards -->
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-20 bg-black">
+        <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold gold mb-4">What Our Clients Say</h2>
+                <p class="gold max-w-2xl mx-auto">Here is what some of our clients have to say about their Gold Standard experiences!</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card rounded-xl p-8 shadow-md" tabindex="0">
+                    <div class="flex mb-4">
+                        <i data-feather="star" class="gold w-5 h-5"></i>
+                        <i data-feather="star" class="gold w-5 h-5"></i>
+                        <i data-feather="star" class="gold w-5 h-5"></i>
+                        <i data-feather="star" class="gold w-5 h-5"></i>
+                        <i data-feather="star" class="gold w-5 h-5"></i>
+                    </div>
+                    <p class="text-gray-200 mb-6">"Had a great experience with GMT! Asked me what I would like focused, and was extremely professional and relaxing! My back was killing before I came, and left like a brand new person!"</p>
+                    <div class="flex items-center">
+                        <div class="w-14 h-14 rounded-full mr-4 flex items-center justify-center bg-[#d4af37]">
+                            <img src="/assets/logo.png" alt="Gold Massage Therapy logo" class="w-14 h-14 object-contain profile-logo" onerror="this.style.display='none';var s=this.nextElementSibling; if(s) s.style.display='inline-block';" />
+                            <svg style="display:none;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="w-14 h-14" aria-hidden="true" role="img">
+                                <circle cx="32" cy="32" r="30" fill="#d4af37" stroke="#000" stroke-width="2" />
+                                <text x="32" y="38" font-family="Arial,Helvetica,sans-serif" font-size="24" fill="#000" text-anchor="middle">G</text>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="font-bold gold">Kyla T.</h4>
+                            <p class="text-gray-200 text-sm">Regular Client</p>
+                        </div>
+
+                        <script>
+                            // Add drag-over highlighting to nav links so dragging the cursor highlights them as you sweep across
+                            (function(){
+                                const navLinks = document.querySelectorAll('.nav-links a');
+                                if(!navLinks || !navLinks.length) return;
+
+                                function addHover(e){
+                                    e.target.classList.add('nav-hover');
+                                }
+                                function removeHover(e){
+                                    e.target.classList.remove('nav-hover');
+                                }
+
+                                navLinks.forEach(a=>{
+                                    a.addEventListener('dragenter', addHover);
+                                    a.addEventListener('dragover', addHover);
+                                    a.addEventListener('dragleave', removeHover);
+                                    a.addEventListener('drop', removeHover);
+                                    // also keep keyboard focus visible
+                                    a.addEventListener('focus', ()=>a.classList.add('nav-hover'));
+                                    a.addEventListener('blur', ()=>a.classList.remove('nav-hover'));
+                                });
+                            })();
+                        </script>
+
+                        <script>
+                            // Keyboard navigation for navbar links (ArrowLeft / ArrowRight / Home / End)
+                            (function(){
+                                const navContainer = document.querySelector('.nav-links');
+                                if(!navContainer) return;
+                                const links = Array.from(navContainer.querySelectorAll('a'));
+
+                                navContainer.addEventListener('keydown', function(e){
+                                    const key = e.key;
+                                    const active = document.activeElement;
+                                    const idx = links.indexOf(active);
+                                    if(idx === -1) return;
+
+                                    let targetIndex = null;
+                                    if(key === 'ArrowRight') targetIndex = (idx + 1) % links.length;
+                                    if(key === 'ArrowLeft') targetIndex = (idx - 1 + links.length) % links.length;
+                                    if(key === 'Home') targetIndex = 0;
+                                    if(key === 'End') targetIndex = links.length - 1;
+
+                                    if(targetIndex !== null){
+                                        e.preventDefault();
+                                        links[targetIndex].focus();
+                                    }
+                                });
+
+                                // Ensure mobile menu links use the same nav-hover class on focus/blur for keyboard users
+                                const mobileLinks = document.querySelectorAll('#mobile-menu a, #mobile-menu button');
+                                mobileLinks.forEach(el=>{
+                                    el.addEventListener('focus', ()=>el.classList.add('nav-hover'));
+                                    el.addEventListener('blur', ()=>el.classList.remove('nav-hover'));
+                                });
+                            })();
+                        </script>
+
+                        <script>
+                            // Make taps on mobile menu items show the highlight briefly
+                            (function(){
+                                const mobileItems = document.querySelectorAll('#mobile-menu a, #mobile-menu button');
+                                mobileItems.forEach(el=>{
+                                    el.addEventListener('touchstart', ()=>{
+                                        el.classList.add('nav-hover');
+                                        setTimeout(()=>el.classList.remove('nav-hover'), 400);
+                                    }, {passive:true});
+                                    el.addEventListener('click', ()=>{
+                                        el.classList.add('nav-hover');
+                                        setTimeout(()=>el.classList.remove('nav-hover'), 400);
+                                    });
+                                });
+                            })();
+                        </script>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card rounded-xl p-8 shadow-md" tabindex="0">
+                    <div class="flex mb-4">
+                        <i data-feather="star" class="gold w-5 h-5"></i>
+                        <i data-feather="star" class="gold w-5 h-5"></i>
+                        <i data-feather="star" class="gold w-5 h-5"></i>
+                        <i data-feather="star" class="gold w-5 h-5"></i>
+                        <i data-feather="star" class="gold w-5 h-5"></i>
+                    </div>
+                    <p class="text-gray-200 mb-6">"Amazing! Julian is amazingly professional and so knowledgable about how to relieve tension. I will be returning and recommend him to everyone!"</p>
+                    <div class="flex items-center">
+                        <div class="w-14 h-14 rounded-full mr-4 flex items-center justify-center bg-black">
+                            <img src="/assets/logo.png" alt="Gold Massage Therapy logo" class="w-12 h-12 object-contain" onerror="this.style.display='none';var s=this.nextElementSibling; if(s) s.style.display='inline-block';" />
+                            <svg style="display:none;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="w-12 h-12" aria-hidden="true" role="img">
+                                <circle cx="32" cy="32" r="30" fill="#000" />
+                                <text x="32" y="38" font-family="Arial,Helvetica,sans-serif" font-size="24" fill="#d4af37" text-anchor="middle">G</text>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="font-bold gold">Alex E.</h4>
+                            <p class="text-gray-200 text-sm">New Client</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card rounded-xl p-8 shadow-md" tabindex="0">
+                    <div class="flex mb-4">
+                        <i data-feather="star" class="gold w-5 h-5"></i>
+                        <i data-feather="star" class="gold w-5 h-5"></i>
+                        <i data-feather="star" class="gold w-5 h-5"></i>
+                        <i data-feather="star" class="gold w-5 h-5"></i>
+                        <i data-feather="star" class="gold w-5 h-5"></i>
+                    </div>
+                    <p class="text-gray-200 mb-6">"Super effective massage! Walked in with a lot of pain in my upper back and was really stiff. After one session, I had already gained so much mobility back and just felt overall great! Julian was super helpful and did an excellent job, will be going back again!"</p>
+                    <div class="flex items-center">
+                        <div class="w-14 h-14 rounded-full mr-4 flex items-center justify-center bg-[#d4af37]">
+                            <img src="/assets/logo.png" alt="Gold Massage Therapy logo" class="w-14 h-14 object-contain profile-logo" onerror="this.style.display='none';var s=this.nextElementSibling; if(s) s.style.display='inline-block';" />
+                            <svg style="display:none;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="w-14 h-14" aria-hidden="true" role="img">
+                                <circle cx="32" cy="32" r="30" fill="#d4af37" stroke="#000" stroke-width="2" />
+                                <text x="32" y="38" font-family="Arial,Helvetica,sans-serif" font-size="24" fill="#000" text-anchor="middle">G</text>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="font-bold gold">Finley G.</h4>
+                            <p class="text-gray-200 text-sm">Repeat Client</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- See Other Reviews CTA: placed directly after testimonials and before the main CTA section -->
+            <div class="container mx-auto px-6 mt-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+                    <div class="col-span-full flex justify-center">
+                        <div class="text-center">
+                            <a href="#" id="see-reviews-btn" aria-label="See other reviews" class="inline-block btn-flip-inverse">See other reviews</a>
+                            <p class="text-gray-500 mt-3">Find more client feedback on Google, Facebook, or Instagram.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Leave-a-review block removed (moved to REMINDERS.md) -->
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 gold-gradient-texture text-black">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold mb-6">Ready to Experience the Difference?</h2>
+            <p class="text-xl mb-10 max-w-2xl mx-auto">Schedule your appointment today and take the first step toward better health and relaxation.</p>
+            <a href="https://app.squareup.com/appointments/book/ax1lhfje8cde80/LCBX30AGJSKNR/start" data-booking="CTA - Book Your Session" target="_blank" rel="noopener noreferrer" class="cta-flip">Book Your Session</a>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-black">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold gold mb-4">Contact Us</h2>
+                    <p class="gold max-w-2xl mx-auto">Have questions or ready to book? Reach out to us today.</p>
+            </div>
+            <div class="flex flex-col lg:flex-row">
+                <div class="lg:w-1/2 mb-10 lg:mb-0 lg:pr-10">
+                    <div class="card-gold rounded-xl p-8 shadow-md h-full">
+                        <h3 class="text-xl font-bold mb-6">Our Information</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <i data-feather="map-pin" class="text-secondary-500 mr-4 mt-1"></i>
+                                <div>
+                                    <h4 class="font-bold text-gray-100">Location</h4>
+                                    <p class="text-gray-300"><a href="https://www.google.com/maps/search/?api=1&query=200+Main+Street+Suite+222+La+Crosse+WI+54601" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:underline" aria-label="Open address in Google Maps">200 Main Street Suite 222, La Crosse, WI, 54601</a></p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i data-feather="phone" class="text-secondary-500 mr-4 mt-1"></i>
+                                <div>
+                                    <h4 class="font-bold text-gray-100">Phone</h4>
+                                    <p class="text-gray-300"><a href="tel:+16087385258" class="text-gray-300 hover:underline">(608) 738-5258</a></p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i data-feather="mail" class="text-secondary-500 mr-4 mt-1"></i>
+                                <div>
+                                    <h4 class="font-bold text-gray-100">Email</h4>
+                                    <p class="text-gray-300"><a href="mailto:julian.goldmassagetherapy@gmail.com" class="text-gray-300 hover:underline">julian.goldmassagetherapy@gmail.com</a></p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i data-feather="clock" class="text-secondary-500 mr-4 mt-1"></i>
+                                <div>
+                <h4 class="font-bold text-gray-100">Hours</h4>
+                <p class="text-gray-300">Monday - Friday: 9:00 AM - 5:00 PM</p>
+                <p class="text-gray-300">Saturday: Closed</p>
+                <p class="text-gray-300">Sunday: Closed</p>
+                            <p class="text-yellow-300 font-semibold mt-2">We operate by appointment only — please schedule in advance.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:w-1/2">
+                    <form id="contact-form" class="card-gold contact-form rounded-xl p-8 shadow-md" method="POST" action="https://formspree.io/f/mwprargg">
+                        <div class="mb-6">
+                            <label for="name" class="block font-medium mb-2">Your Name <span aria-hidden="true" style="color:#d4af37; margin-left:0.125rem">*</span><span class="sr-only"> required</span></label>
+                            <input type="text" id="name" name="name" required class="w-full px-4 py-3 rounded-lg border bg-black text-white focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-slow" placeholder="Enter your name">
+                        </div>
+                        <div class="mb-6">
+                            <label for="email" class="block font-medium mb-2">Email Address <span aria-hidden="true" style="color:#d4af37; margin-left:0.125rem">*</span><span class="sr-only"> required</span></label>
+                            <input type="email" id="email" name="email" required class="w-full px-4 py-3 rounded-lg border bg-black text-white focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-slow" placeholder="Enter your email">
+                        </div>
+                        <div class="mb-6">
+                            <label for="phone" class="block font-medium mb-2">Phone Number <span aria-hidden="true" style="color:#d4af37; margin-left:0.125rem">*</span><span class="sr-only"> required</span></label>
+                            <input type="tel" id="phone" name="phone" required class="w-full px-4 py-3 rounded-lg border bg-black text-white focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-slow" placeholder="Enter your phone number">
+                        </div>
+                        <div class="mb-6">
+                            <label for="service" class="block font-medium mb-2">Service Interested In <span aria-hidden="true" style="color:#d4af37; margin-left:0.125rem">*</span><span class="sr-only"> required</span></label>
+                            <select id="service" name="service" required class="w-full px-4 py-3 rounded-lg border bg-black text-white focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-slow">
+                                <option value="">Select a service</option>
+                                <option value="deep-tissue">Deep Tissue Massage</option>
+                                <option value="prenatal">Prenatal Massage</option>
+                                <option value="hot-stone">Hot Stone Massage</option>
+                            </select>
+                        </div>
+                        <div class="mb-6">
+                            <label for="message" class="block font-medium mb-2">Your Message</label>
+                            <textarea id="message" name="message" rows="4" class="w-full px-4 py-3 rounded-lg border bg-black text-white focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-slow" placeholder="What are you most looking forward to with scheduling this massage?"></textarea>
+                        </div>
+                        <div style="display:none;">
+                            <label>Leave this field empty</label>
+                            <input type="text" id="_hp" name="_gotcha" />
+                        </div>
+                        <div class="mb-4">
+                            <label class="inline-flex items-center text-white">
+                                <input id="consent" name="consent" type="checkbox" required class="form-checkbox h-4 w-4 text-primary-600" />
+                                <span class="ml-2">I consent to Gold Massage Therapy storing my contact details for the purpose of responding to my inquiry.</span>
+                            </label>
+                        </div>
+                        <input type="hidden" name="_subject" id="_subject" value="" />
+                        <input type="hidden" name="_replyto" id="_replyto" value="" />
+                        <div id="contact-msg" class="mb-4 text-sm hidden"></div>
+                        <button id="contact-submit" type="submit" class="form-cta-flip">Send Message</button>
+                    </form>
+                    <script>
+                        (function(){
+                            const form = document.getElementById('contact-form');
+                            const submit = document.getElementById('contact-submit');
+                            const msgBox = document.getElementById('contact-msg');
+                            if(!form) return;
+
+                            form.addEventListener('submit', async function(e){
+                                e.preventDefault();
+                                msgBox.classList.add('hidden');
+
+                                const name = document.getElementById('name').value.trim();
+                                const email = document.getElementById('email').value.trim();
+                                const phone = document.getElementById('phone').value.trim();
+                                const service = document.getElementById('service').value;
+                                const message = document.getElementById('message').value.trim();
+                                const consent = document.getElementById('consent').checked;
+                                const hp = document.getElementById('_hp').value || '';
+
+                                if(!name || !email || !phone || !service){
+                                    msgBox.textContent = 'Please complete name, email, phone, and select a service.';
+                                    msgBox.classList.remove('hidden');
+                                    msgBox.classList.add('text-red-600');
+                                    return;
+                                }
+
+                                if(!consent){
+                                    msgBox.textContent = 'Please give consent to store your contact details.';
+                                    msgBox.classList.remove('hidden');
+                                    msgBox.classList.add('text-red-600');
+                                    return;
+                                }
+
+                                if(hp && hp.length){
+                                    msgBox.textContent = 'Spam detected.';
+                                    msgBox.classList.remove('hidden');
+                                    msgBox.classList.add('text-red-600');
+                                    return;
+                                }
+
+                                submit.disabled = true;
+                                submit.textContent = 'Sending...';
+
+                                document.getElementById('_subject').value = `GMT Message from ${name}!`;
+                                document.getElementById('_replyto').value = email;
+
+                                try{
+                                    const formData = new FormData(form);
+                                    const res = await fetch(form.action, { method: 'POST', body: formData });
+                                    if(res.ok){
+                                        msgBox.textContent = 'Thanks — your message was sent. You should receive a reply within 24 hours.';
+                                        msgBox.classList.remove('hidden');
+                                        msgBox.classList.remove('text-red-600');
+                                        msgBox.classList.add('text-green-600');
+                                        form.reset();
+                                    } else {
+                                        const text = await res.text();
+                                        msgBox.textContent = 'There was a problem sending your message.';
+                                        msgBox.classList.remove('hidden');
+                                        msgBox.classList.add('text-red-600');
+                                        console.error('Formspree error', res.status, text);
+                                    }
+                                } catch(err){
+                                    msgBox.textContent = 'Network error — please try again later.';
+                                    msgBox.classList.remove('hidden');
+                                    msgBox.classList.add('text-red-600');
+                                    console.error(err);
+                                } finally {
+                                    submit.disabled = false;
+                                    submit.textContent = 'Send Message';
+                                }
+                            });
+                        })();
+                    </script>
+                    <script>
+                        (function(){
+                            const form = document.getElementById('contact-form');
+                            const submit = document.getElementById('contact-submit');
+                            const msgBox = document.getElementById('contact-msg');
+                            if(!form) return;
+                            form.addEventListener('submit', async function(e){
+                                e.preventDefault();
+                                msgBox.classList.add('hidden');
+                                const name = document.getElementById('name').value.trim();
+                                const email = document.getElementById('email').value.trim();
+                                const phone = document.getElementById('phone').value.trim();
+                                const service = document.getElementById('service').value;
+                                const message = document.getElementById('message').value.trim();
+                                const consent = document.getElementById('consent').checked;
+                                const _hp = document.getElementById('_hp').value || '';
+
+                                if(!name || !email || !phone || !service){
+                                    msgBox.textContent = 'Please complete name, email, phone, and select a service.';
+                                    msgBox.classList.remove('hidden');
+                                    msgBox.classList.add('text-red-600');
+                                    return;
+                                }
+
+                                if(!consent){
+                                    msgBox.textContent = 'Please give consent to store your contact details.';
+                                    msgBox.classList.remove('hidden');
+                                    msgBox.classList.add('text-red-600');
+                                    return;
+                                }
+
+                                submit.disabled = true;
+                                submit.textContent = 'Sending...';
+
+                                try{
+                                    const res = await fetch('http://localhost:3002/api/contact', {
+                                        method: 'POST',
+                                        headers: { 'Content-Type': 'application/json' },
+                                        body: JSON.stringify({ name, email, phone, service, message, consent, _hp })
+                                    });
+                                    const data = await res.json();
+                                    if(data && data.ok){
+                                        msgBox.textContent = 'Thanks — your message was sent. We will reply within 24 hours.';
+                                        msgBox.classList.remove('hidden');
+                                        msgBox.classList.remove('text-red-600');
+                                        msgBox.classList.add('text-green-600');
+                                        form.reset();
+                                    } else {
+                                        msgBox.textContent = data && data.error ? data.error : 'There was a problem sending your message.';
+                                        msgBox.classList.remove('hidden');
+                                        msgBox.classList.add('text-red-600');
+                                    }
+                                } catch (err){
+                                    msgBox.textContent = 'Network error — please try again later.';
+                                    msgBox.classList.remove('hidden');
+                                    msgBox.classList.add('text-red-600');
+                                } finally {
+                                    submit.disabled = false;
+                                    submit.textContent = 'Send Message';
+                                }
+                            });
+                        })();
+                    </script>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Reviews Modal (hidden) - enhanced: localStorage-backed, accessible, and keyboard-friendly -->
+    <div id="reviews-modal" class="fixed inset-0 bg-black bg-opacity-60 hidden items-center justify-center z-50" role="dialog" aria-modal="true" aria-labelledby="reviews-modal-title">
+        <div class="bg-[#d4af37] rounded-xl max-w-4xl w-full mx-4 p-6 shadow-lg">
+            <div class="flex justify-between items-start mb-3">
+                <h3 id="reviews-modal-title" class="text-2xl font-bold text-black">Client Reviews</h3>
+                <button id="reviews-modal-close" class="text-black hover:text-black" aria-label="Close reviews dialog">✕</button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Reviews list (left) -->
+                <div>
+                    <div class="mb-3 flex items-center justify-between">
+                        <div class="text-sm text-black font-semibold">See our reviews!</div>
+                    </div>
+                    <div id="reviews-list" class="space-y-4 max-h-96 overflow-auto p-2" aria-live="polite" aria-atomic="true">
+                        <!-- JS will render saved reviews here -->
+                    </div>
+                    <div class="mt-4 flex space-x-3">
+                        <a href="https://www.google.com/search?q=Gold+Massage+Therapy+reviews" target="_blank" rel="noopener" class="btn-flip">Google</a>
+                        <a href="https://www.facebook.com/people/Gold-Massage-Therapy-LLC/61581946674145/#" target="_blank" rel="noopener" class="btn-flip">Facebook</a>
+                        <a href="https://www.instagram.com/goldmassagetherapyllc" target="_blank" rel="noopener" class="btn-flip">Instagram</a>
+                    </div>
+                </div>
+
+                <!-- Leave a review area removed -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-black footer-gold py-12">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between">
+                <div class="mb-8 md:mb-0">
+                    <div class="flex items-center space-x-4 mb-4">
+                        <img src="/assets/logo.png" alt="Gold Massage Therapy logo" class="h-12 w-12 object-contain" onerror="this.style.display='none';var s=this.nextElementSibling; if(s) s.style.display='inline-block';" />
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="h-8 w-8 object-contain" style="display:none;" aria-hidden="true">
+                            <circle cx="32" cy="32" r="30" fill="#d4af37" stroke="#000" stroke-width="2" />
+                            <text x="32" y="38" font-family="Arial,Helvetica,sans-serif" font-size="24" fill="#000" text-anchor="middle">G</text>
+                        </svg>
+                        <span class="text-xl font-bold">Gold Massage Therapy LLC</span>
+                    </div>
+                    <p class="text-primary-200 max-w-xs italic">Redefining the Gold Standard of Massage Therapy.</p>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-8">
+                    <div>
+                        <h3 class="text-lg font-bold mb-4">Quick Links</h3>
+                        <ul class="space-y-2">
+                            <li><a href="#" class="text-primary-200 hover:text-white transition-slow">Home</a></li>
+                            <li><a href="#services" class="text-primary-200 hover:text-white transition-slow">Services</a></li>
+                            <li><a href="#about" class="text-primary-200 hover:text-white transition-slow">About</a></li>
+                            <li><a href="#testimonials" class="text-primary-200 hover:text-white transition-slow">Testimonials</a></li>
+                            <li><a href="#contact" class="text-primary-200 hover:text-white transition-slow">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold mb-4">Services</h3>
+                        <ul class="space-y-2">
+                            <li><a href="https://book.squareup.com/appointments/ax1lhfje8cde80/location/LCBX30AGJSKNR/services" data-booking="Footer - Deep Tissue" target="_blank" rel="noopener noreferrer" class="text-primary-200 hover:text-white transition-slow">Deep Tissue Massage</a></li>
+                            <li><a href="https://book.squareup.com/appointments/ax1lhfje8cde80/location/LCBX30AGJSKNR/services" data-booking="Footer - Prenatal" target="_blank" rel="noopener noreferrer" class="text-primary-200 hover:text-white transition-slow">Prenatal Massage</a></li>
+                            <li><a href="https://book.squareup.com/appointments/ax1lhfje8cde80/location/LCBX30AGJSKNR/services" data-booking="Footer - Hot Stone" target="_blank" rel="noopener noreferrer" class="text-primary-200 hover:text-white transition-slow">Hot Stone Massage</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold mb-4">Connect</h3>
+                        <div class="flex space-x-4 mb-4">
+                            <a href="https://www.facebook.com/people/Gold-Massage-Therapy-LLC/61581946674145/#" target="_blank" rel="noopener noreferrer" aria-label="Gold Massage Therapy on Facebook" class="text-primary-200 hover:text-white transition-slow"><i data-feather="facebook" class="w-5 h-5"></i></a>
+                            <a href="https://www.instagram.com/goldmassagetherapyllc" target="_blank" rel="noopener noreferrer" aria-label="Gold Massage Therapy on Instagram" class="text-primary-200 hover:text-white transition-slow"><i data-feather="instagram" class="w-5 h-5"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-primary-700 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-primary-300 mb-4 md:mb-0">© 2025 Gold Massage Therapy LLC. All rights reserved.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-primary-300 hover:text-white transition-slow">Privacy Policy</a>
+                    <a href="#" class="text-primary-300 hover:text-white transition-slow">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+        
+    </footer>
+
+    <script>
+        // Replace feather icons and ensure colors apply
+        function replaceFeatherIcons(){
+            if(window.feather && typeof window.feather.replace === 'function'){
+                window.feather.replace();
+            }
+        }
+        replaceFeatherIcons();
+
+        // Mobile menu toggle (for small screens)
+        (function(){
+            const btn = document.getElementById('mobile-menu-button');
+            const menu = document.getElementById('mobile-menu');
+            const TRANSITION_MS = 380;
+            if(!btn || !menu) return;
+
+            function openMenu(){
+                // make visible first so transitions can run
+                menu.style.display = 'block';
+                // force reflow
+                menu.getBoundingClientRect();
+                menu.classList.add('open');
+                btn.setAttribute('aria-expanded','true');
+                replaceFeatherIcons();
+            }
+
+            function closeMenu(){
+                menu.classList.remove('open');
+                btn.setAttribute('aria-expanded','false');
+                // hide after transition completes
+                setTimeout(()=>{ menu.style.display = 'none'; }, TRANSITION_MS);
+            }
+
+            btn.addEventListener('click', function(){
+                if(menu.classList.contains('open')){
+                    closeMenu();
+                } else {
+                    openMenu();
+                }
+            });
+
+            // Close menu when clicking outside
+            document.addEventListener('click', function(ev){
+                if(!menu.classList.contains('open')) return;
+                const target = ev.target;
+                if(!menu.contains(target) && !btn.contains(target)){
+                    closeMenu();
+                }
+            });
+
+            // Close menu on Escape
+            document.addEventListener('keydown', function(ev){
+                if(ev.key === 'Escape' && menu.classList.contains('open')){
+                    closeMenu();
+                }
+            });
+        })();
+
+        // VANTA.WAVES({
+        //     el: ".hero-bg",
+        //     color: 0x0069A0,
+        //     waveHeight: 20,
+        //     shininess: 50,
+        //     waveSpeed: 0.5,
+        //     zoom: 0.8
+        // })
+    </script>
+    <script>
+        (function(){
+            const openBtn = document.getElementById('see-reviews-btn');
+            const modal = document.getElementById('reviews-modal');
+            const closeBtn = document.getElementById('reviews-modal-close');
+            let lastFocused = null;
+
+            if(!openBtn || !modal) return;
+
+            function openModal(){
+                lastFocused = document.activeElement;
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                const focusable = modal.querySelector('button, a[href], input, textarea, [tabindex]:not([tabindex="-1"])');
+                if(focusable) focusable.focus();
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeModal(){
+                modal.classList.remove('flex');
+                modal.classList.add('hidden');
+                document.body.style.overflow = '';
+                if(lastFocused) lastFocused.focus();
+            }
+
+            openBtn.addEventListener('click', function(e){ e.preventDefault(); openModal(); });
+            closeBtn && closeBtn.addEventListener('click', closeModal);
+            modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+            document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal(); });
+        })();
+    </script>
+        <style>
+            /* Final authoritative card shape & icon placement for top gold cards */
+            .service-card.card-gold.card-gold-large {
+                padding: 32px !important; /* use prototo-like padding */
+                /* Ensure cards size to content rather than forcing a tall box */
+                aspect-ratio: auto !important;
+                height: auto !important;
+                min-height: unset !important;
+                border-radius: 16px !important;
+                box-shadow: 0 12px 22px rgba(0,0,0,0.14) !important;
+                position: relative !important;
+                overflow: visible !important;
+                box-sizing: border-box !important;
+                align-self: stretch !important;
+            }
+
+            /* Responsive size adjustments removed — cards will size to content to match prototo */
+
+            /* Force Add-ons grid items to match top service card dimensions and layout */
+            section#services .mt-12 .grid > .service-card.card-gold.card-gold-large {
+                padding: 32px !important;
+                box-sizing: border-box !important;
+                align-self: stretch !important;
+                display: flex !important;
+                flex-direction: column !important;
+                justify-content: space-between !important;
+                min-width: 0 !important;
+                max-width: none !important;
+                width: 100% !important;
+                min-height: 18rem !important;
+            }
+            section#services .mt-12 .grid > .service-card.card-gold .card-content { flex: 1 1 auto !important; width: 100% !important; box-sizing: border-box !important; font-size:0.95rem !important; }
+
+            section#services .mt-12 .grid > .service-card.card-gold.card-gold-large .icon-circle { width:64px !important; height:64px !important; }
+            section#services .mt-12 .grid > .service-card.card-gold.card-gold-large .icon-circle svg { width:44px !important; height:44px !important; }
+
+            /* Icon bubble: inline above the title (not absolute) */
+            .service-card.card-gold.card-gold-large .icon-circle {
+                position: static !important;
+                left: auto !important;
+                top: auto !important;
+                width: 64px !important;
+                height: 64px !important;
+                margin: 0 0 0.75rem 0 !important;
+                display: inline-flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                background-color: #000 !important;
+                border-radius: 9999px !important;
+                box-sizing: border-box !important;
+            }
+
+            .service-card.card-gold.card-gold-large .icon-circle svg {
+                width: 44px !important;
+                height: 44px !important;
+                stroke: currentColor !important;
+                fill: none !important;
+                stroke-width: 2.5px !important;
+                vector-effect: non-scaling-stroke !important;
+            }
+
+            /* Content area sits to the right of the icon (24px left offset + 72px icon + 24px gap = 120px) */
+            .service-card.card-gold.card-gold-large .card-content {
+                /* prototo layout: icon sits above title, so no left padding needed */
+                padding-left: 0 !important;
+                padding-right: 24px !important;
+                box-sizing: border-box !important;
+            }
+
+            /* Reset any left-margin hacks so text flows inside the .card-content area */
+            .service-card.card-gold.card-gold-large h3,
+            .service-card.card-gold.card-gold-large p {
+                margin-left: 0 !important;
+            }
+        </style>
+    <script>
+        // Reviews manager: localStorage-backed reviews with accessible modal focus trap
+        (function(){
+            const STORAGE_KEY = 'gmt_reviews_v1';
+            const modal = document.getElementById('reviews-modal');
+            const openBtn = document.getElementById('see-reviews-btn');
+            const closeBtn = document.getElementById('reviews-modal-close');
+            const listEl = document.getElementById('reviews-list');
+            const countEl = document.getElementById('reviews-count');
+            const form = document.getElementById('review-form');
+            const submitBtn = document.getElementById('review-submit');
+            const clearBtn = document.getElementById('review-clear');
+            const status = document.getElementById('review-status');
+            let focusableElements = null;
+            let lastFocused = null;
+
+            if(!modal || !listEl || !form) return;
+
+            function loadReviews(){
+                try{
+                    const raw = localStorage.getItem(STORAGE_KEY) || '[]';
+                    return JSON.parse(raw);
+                }catch(e){ return []; }
+            }
+
+            function saveReviews(items){
+                try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); }catch(e){}
+            }
+
+            function render(){
+                const items = loadReviews();
+                countEl.textContent = items.length;
+                listEl.innerHTML = '';
+                if(!items.length){
+                    const empty = document.createElement('div');
+                    empty.className = 'p-4 rounded bg-black text-[#d4af37]';
+                    empty.textContent = 'No reviews yet — be the first to leave feedback!';
+                    listEl.appendChild(empty);
+                    return;
+                }
+                items.slice().reverse().forEach((it, idx)=>{
+                    const wrap = document.createElement('div');
+                    wrap.className = 'p-3 rounded bg-black text-[#d4af37] relative';
+                    const stars = '★'.repeat(it.rating) + '☆'.repeat(5 - it.rating);
+                    const header = document.createElement('div'); header.className = 'flex justify-between items-start mb-1';
+                    const left = document.createElement('div'); left.innerHTML = `<div class=\"font-semibold\">${escapeHtml(it.name||'Anonymous')}</div><div class=\"text-xs text-[#d4af37]\">${stars}</div>`;
+                    const right = document.createElement('div');
+                    const del = document.createElement('button');
+                    del.className = 'text-xs text-black bg-[#d4af37] px-2 py-1 rounded';
+                    del.textContent = 'Delete';
+                    del.addEventListener('click', function(){
+                        const raw = loadReviews();
+                        // items were reversed when rendered, compute original index
+                        const origIdx = raw.length - 1 - idx;
+                        raw.splice(origIdx, 1);
+                        saveReviews(raw);
+                        render();
+                        announce('Review deleted');
+                    });
+                    right.appendChild(del);
+                    header.appendChild(left); header.appendChild(right);
+                    const msg = document.createElement('div'); msg.className = 'text-sm mt-2'; msg.textContent = it.message;
+                    wrap.appendChild(header); wrap.appendChild(msg);
+                    listEl.appendChild(wrap);
+                });
+            }
+
+            function announce(msg){
+                try{ if(status){ status.classList.remove('sr-only'); status.textContent = msg; setTimeout(()=>{ status.textContent = ''; status.classList.add('sr-only'); }, 2000); } }catch(e){}
+            }
+
+            function escapeHtml(s){ return (s+'').replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#39;"}[c]; }); }
+
+            // Form handling
+            form.addEventListener('submit', function(e){
+                e.preventDefault();
+                const name = (form.querySelector('[name="name"]').value || '').trim();
+                const rating = Number(form.querySelector('[name="rating"]:checked')?.value || 5);
+                const message = (form.querySelector('[name="message"]').value || '').trim();
+                if(!message) { announce('Please enter a review message'); return; }
+                submitBtn.disabled = true; submitBtn.textContent = 'Saving...';
+                try{
+                    const items = loadReviews();
+                    items.push({ name: name || 'Anonymous', rating: rating, message: message, ts: Date.now() });
+                    saveReviews(items);
+                    render();
+                    form.reset();
+                    announce('Review saved locally');
+                }catch(err){ console.error(err); announce('Unable to save review'); }
+                submitBtn.disabled = false; submitBtn.textContent = 'Submit Review';
+            });
+
+            clearBtn && clearBtn.addEventListener('click', function(){ if(!confirm('Clear all local reviews?')) return; saveReviews([]); render(); announce('All reviews cleared'); });
+
+            // Modal focus trap helpers
+            function trapFocus(container){
+                focusableElements = Array.from(container.querySelectorAll('a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'));
+                if(focusableElements.length) focusableElements[0].focus();
+                function handle(e){
+                    if(e.key !== 'Tab') return;
+                    const first = focusableElements[0];
+                    const last = focusableElements[focusableElements.length -1];
+                    if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+                    else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+                }
+                container.__trap = handle;
+                document.addEventListener('keydown', handle);
+            }
+            function releaseFocus(container){ if(container && container.__trap){ document.removeEventListener('keydown', container.__trap); container.__trap = null; } }
+
+            // Tie open/close to existing modal buttons
+            function openModal(){ lastFocused = document.activeElement; modal.classList.remove('hidden'); modal.classList.add('flex'); document.body.style.overflow = 'hidden'; render(); trapFocus(modal); }
+            function closeModal(){ modal.classList.remove('flex'); modal.classList.add('hidden'); document.body.style.overflow = ''; releaseFocus(modal); if(lastFocused && lastFocused.focus) lastFocused.focus(); }
+
+            openBtn && openBtn.addEventListener('click', function(e){ e.preventDefault(); openModal(); });
+            closeBtn && closeBtn.addEventListener('click', function(e){ e.preventDefault(); closeModal(); });
+            modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+            document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal(); });
+
+            // Initial render
+            render();
+        })();
+    </script>
+        <!-- Leave-a-review script removed (logic saved to REMINDERS.md) -->
+        <script>
+        // Booking click analytics: GA4 (gtag), GTM dataLayer, and sendBeacon fallback
+        (function(){
+            function trackBooking(label){
+                try{
+                    if(window.gtag){
+                        gtag('event','book_click',{ event_category: 'engagement', event_label: label, transport_type: 'beacon' });
+                    }
+                }catch(e){}
+                try{ window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: 'book_now_click', booking_label: label, page: location.pathname }); }catch(e){}
+                try{
+                    if(navigator.sendBeacon){
+                        navigator.sendBeacon('/_track', JSON.stringify({ event:'book_click', label: label, page: location.pathname, ts: Date.now() }));
+                    }
+                }catch(e){}
+            }
+            document.addEventListener('click', function(e){
+                var el = e.target.closest && e.target.closest('[data-booking]');
+                if(!el) return; try{ var label = el.getAttribute('data-booking') || el.textContent.trim(); trackBooking(label); }catch(err){}
+            }, true);
+        })();
+        </script>
+            
+    
+</body>
+</html>
